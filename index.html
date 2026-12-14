@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>سباق العيداوي أنس</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Outfit:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-container"></div>
+
+      <!-- Loading Overlay -->
+      <div id="loading-screen" class="overlay active">
+        <div class="loading-card">
+          <div class="logo-badge">🚇 3D</div>
+          <h1 id="loading-title">سباق العيداوي أنس</h1>
+          <p id="loading-text">جاري تحميل النماذج ثلاثية الأبعاد...</p>
+          <div class="progress-track">
+            <div id="loading-bar" class="progress-fill"></div>
+          </div>
+          <span id="loading-pct">0%</span>
+        </div>
+      </div>
+
+      <!-- Top Persistent Bar (Menu / Shop) -->
+      <header id="menu-topbar" class="topbar hidden">
+        <div class="currency-group">
+          <div class="pill pill-coin"><span class="coin-glyph"></span><strong id="total-coins">0</strong></div>
+          <div class="pill pill-key"><span>🔑</span><strong id="total-keys">0</strong></div>
+          <div class="pill pill-board"><span>🛹</span><strong id="total-boards">0</strong></div>
+          <div class="pill pill-best"><span>🏆</span><strong id="best-score-top">0</strong></div>
+        </div>
+        <div class="settings-group">
+          <button id="btn-sfx" class="icon-btn" title="SFX">🔊</button>
+          <button id="btn-music" class="icon-btn" title="Music">🎵</button>
+          <button id="btn-lang" class="lang-btn">EN</button>
+        </div>
+      </header>
+
+      <!-- Main Menu Overlay -->
+      <section id="menu-screen" class="overlay hidden">
+        <div class="menu-hero">
+          <div class="title-stack">
+            <div class="game-tag">AL-AIDAOUI ANES 3D</div>
+            <h1 id="menu-title" class="game-title">سباق العيداوي أنس</h1>
+            <p id="menu-subtitle" class="game-subtitle">اركض، اقفز، وتفادَ القطارات!</p>
+          </div>
+
+          <div class="menu-spacer"></div>
+
+          <div class="menu-actions">
+            <button id="btn-play" class="btn-arcade btn-play">ابدأ الجري ▶</button>
+            <button id="btn-shop" class="btn-arcade btn-shop">المتجر والشخصيات 🛒</button>
+          </div>
+
+          <div class="controls-hint">
+            <strong id="controls-title">التحكم السريع</strong>
+            <span id="controls-desc">← → لتغيير المسار • ↑ / Space للقفز • ↓ للتدحرج / الهبوط السريع • E للوح التزلج</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- In-Game HUD -->
+      <section id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="hud-left">
+            <button id="btn-pause" class="hud-pause-btn" aria-label="Pause">⏸</button>
+            <div class="hud-pill hud-coin"><span class="coin-glyph"></span><strong id="run-coins">0</strong></div>
+            <div class="hud-pill hud-key"><span>🔑</span><strong id="run-keys">0</strong></div>
+          </div>
+
+          <div class="hud-score-box">
+            <div class="score-mult" id="hud-mult">×1</div>
+            <div class="score-val" id="hud-score">000000</div>
+          </div>
+        </div>
+
+        <div id="pickup-toast" class="pickup-toast hidden"></div>
+
+        <div class="hud-bottom">
+          <div id="powerups-list" class="powerups-list"></div>
+          <div class="gear-bar">
+            <button id="btn-gear-magnet" class="board-trigger gear-btn gear-magnet" title="Magnet [G]">
+              <span class="board-icon">🧲</span>
+              <span id="hud-magnets-count" class="board-count">1</span>
+              <span class="board-hint">G</span>
+            </button>
+            <button id="btn-gear-booster" class="board-trigger gear-btn gear-booster" title="Score Booster [F]">
+              <span class="board-icon">⚡</span>
+              <span id="hud-boosters-count" class="board-count">1</span>
+              <span class="board-hint">F</span>
+            </button>
+            <button id="btn-gear-headstart" class="board-trigger gear-btn gear-headstart" title="Rocket Boost [Q]">
+              <span class="board-icon">🚀</span>
+              <span id="hud-headstarts-count" class="board-count">1</span>
+              <span class="board-hint">Q</span>
+            </button>
+            <button id="btn-gear-shield" class="board-trigger gear-btn gear-shield" title="Shield [R]">
+              <span class="board-icon">🛡️</span>
+              <span id="hud-shields-count" class="board-count">1</span>
+              <span class="board-hint">R</span>
+            </button>
+            <button id="btn-hoverboard" class="board-trigger">
+              <span class="board-icon">🛹</span>
+              <span id="hud-boards-count" class="board-count">3</span>
+              <span id="hud-board-label" class="board-hint">E</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Modal -->
+      <section id="pause-screen" class="overlay modal-backdrop hidden">
+        <div class="modal-card">
+          <h2 id="pause-title">تم الإيقاف المؤقت</h2>
+          <div class="modal-buttons">
+            <button id="btn-resume" class="btn-arcade btn-play">استئناف ▶</button>
+            <button id="btn-pause-restart" class="btn-arcade btn-shop">إعادة اللعب ↻</button>
+            <button id="btn-pause-home" class="btn-arcade btn-secondary">القائمة الرئيسية 🏠</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Modal -->
+      <section id="gameover-screen" class="overlay modal-backdrop hidden">
+        <div class="modal-card gameover-card">
+          <div id="new-record-badge" class="record-badge hidden">🏆 رقم قياسي جديد!</div>
+          <h2 id="gameover-title">انتهت الجولة!</h2>
+          <p id="gameover-reason" class="gameover-reason">اصطدمت بعائق!</p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span id="lbl-run-score">النقاط</span>
+              <strong id="go-score">0</strong>
+            </div>
+            <div class="stat-box">
+              <span id="lbl-best-score">أفضل نتيجة</span>
+              <strong id="go-best">0</strong>
+            </div>
+            <div class="stat-box">
+              <span id="lbl-run-coins">العملات</span>
+              <strong id="go-coins">+0</strong> <span class="coin-glyph"></span>
+            </div>
+          </div>
+
+          <div class="modal-buttons">
+            <button id="btn-saveme" class="btn-arcade btn-saveme hidden">🔑 أنقذني بمفتاح</button>
+            <button id="btn-restart" class="btn-arcade btn-play">إعادة اللعب ↻</button>
+            <button id="btn-home" class="btn-arcade btn-secondary">القائمة الرئيسية 🏠</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop Modal -->
+      <section id="shop-screen" class="overlay modal-backdrop hidden">
+        <div class="modal-card shop-card">
+          <div class="shop-header">
+            <h2 id="shop-title">المتجر والشخصيات</h2>
+            <button id="btn-close-shop" class="close-btn">✕</button>
+          </div>
+
+          <div class="shop-tabs">
+            <button class="tab-btn active" data-tab="characters" id="tab-characters">الشخصيات</button>
+            <button class="tab-btn" data-tab="upgrades" id="tab-upgrades">ترقية القدرات</button>
+            <button class="tab-btn" data-tab="items" id="tab-items">الأدوات</button>
+          </div>
+
+          <div id="shop-content" class="shop-content"></div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
