@@ -80,7 +80,10 @@ export class AssetLibrary {
     await Promise.all(
       entries.map(async ([key, url]) => {
         try {
-          const gltf = await this.loader.loadAsync(url);
+          const resolvedUrl = url.startsWith('/')
+            ? `${import.meta.env.BASE_URL}${url.slice(1)}`
+            : url;
+          const gltf = await this.loader.loadAsync(resolvedUrl);
           this.raw.set(key, gltf);
         } catch (err) {
           console.warn(`Failed to load model ${key} (${url}):`, err);

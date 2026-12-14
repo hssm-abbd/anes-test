@@ -120,7 +120,7 @@ class SoundEngine {
 
   ensureBgm() {
     if (!this.bgm && typeof Audio !== 'undefined') {
-      this.bgm = new Audio('/music.mp3');
+      this.bgm = new Audio(`${import.meta.env.BASE_URL}music.mp3`);
       this.bgm.loop = true;
       this.bgm.volume = 0.45;
     }
