@@ -616,14 +616,6 @@ async function boot() {
     },
     onPickupToast: (type, amount) => {
       const map = {
-        jetpack: `🚀 ${t('powerJetpack')}!`,
-        magnet: `🧲 ${t('powerMagnet')}!`,
-        multiplier: `⚡ ${t('powerMultiplier')}!`,
-        sneakers: `👟 ${t('powerSneakers')}!`,
-        shield: `🛡️ ${t('powerShield')}!`,
-        turbo: `🔥 ${t('powerTurbo')}!`,
-        slowmo: `⏳ ${t('powerSlowmo')}!`,
-        coinstorm: `💰 ${t('powerCoinStorm')}!`,
         key: `🔑 +1`,
         mystery: `🎁 ${t('mysteryReward')} +${amount}`,
       };

@@ -1,15 +1,15 @@
 export const LANE_WIDTH = 3.2;
 export const LANES = [-LANE_WIDTH, 0, LANE_WIDTH];
 
-export const BASE_SPEED = 18;
-export const MAX_SPEED = 42;
-export const SPEED_ACCEL = 0.22; // speed increase per second
+export const BASE_SPEED = 28;
+export const MAX_SPEED = 56;
+export const SPEED_ACCEL = 0.32; // speed increase per second
 
 export const GRAVITY = 42;
-export const JUMP_VELOCITY = 15.2;
-export const SUPER_JUMP_VELOCITY = 21.8;
+export const JUMP_VELOCITY = 21.8;
+export const SUPER_JUMP_VELOCITY = 24.8;
 export const ROLL_DURATION = 0.65;
-export const LANE_SWITCH_SPEED = 15;
+export const LANE_SWITCH_SPEED = 20;
 
 export const TRAIN_HEIGHT = 3.3;
 export const TRAIN_WIDTH = 2.45;

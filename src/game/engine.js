@@ -195,24 +195,20 @@ export class GameEngine {
     } else if (action === 'gear_shield') {
       if (this.callbacks.onRequestGear?.('shield')) {
         this.player.activatePowerup('shield', 12);
-        this.callbacks.onPickupToast?.('shield');
       }
     } else if (action === 'gear_headstart') {
       if (this.callbacks.onRequestGear?.('headstart')) {
         this.player.activatePowerup('jetpack', 8);
         this.player.activatePowerup('turbo', 4.5);
         this.world.spawnAerialCoins(-18, 95);
-        this.callbacks.onPickupToast?.('jetpack');
       }
     } else if (action === 'gear_booster') {
       if (this.callbacks.onRequestGear?.('booster')) {
         this.player.activatePowerup('multiplier', 15);
-        this.callbacks.onPickupToast?.('multiplier');
       }
     } else if (action === 'gear_magnet') {
       if (this.callbacks.onRequestGear?.('magnet')) {
         this.player.activatePowerup('magnet', 12);
-        this.callbacks.onPickupToast?.('magnet');
       }
     }
   }
@@ -287,7 +283,6 @@ export class GameEngine {
           } else if (p.type === 'coinstorm') {
             this.world.spawnCoinStorm(-16, 70);
           }
-          this.callbacks.onPickupToast?.(p.type);
         }
       }
     }
@@ -508,7 +503,7 @@ export class GameEngine {
         this.audio
       );
       const supportY = this.computeSupportY();
-      this.player.update(dt, this.state, supportY, effSpeed / BASE_SPEED);
+      this.player.update(dt, this.state, supportY, effSpeed / 20);
       this.checkCollisions();
       this.particles.update(dt);
 
